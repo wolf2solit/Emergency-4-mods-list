@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Emergency 4 mods - comunidad de modificaciones</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel ="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com">
+        <link rel ="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <h1>Emergency 4 mods</h1>
+                </div>
+                <p class="tagline"> descubre los mejores modificaciones para emergency 4</p>
+                <nav>
+                    <a href="#" class="nav-link active" data-page="home">Inicio</a>
+                    <a href="#" class="nav-link" data-page="mods">Mods populares</a>
+                    <a href="#" class="nav-link" data-page="recent">Mods Recientes</a>
+                    <a href="#" class="nav-link" data-page="tutorials">Tutoriales</a>
+                    <a href="#" class="nav-link" data-page="comunity">Comunidad</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <h2 class="section-title"> </h2>
+
+            <div class="filters-container">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar mod por nombre">
+                    <button id="clear-search" class="btn-clear" title="limpiar busqueda">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="letter-filter">
+                    <span class="filter-label"> Filtrar por letra</span>
+                    <div class="letter-buttons">
+                        <button class="letter-btn active" data-letter="all">todos</button>
+                        <button class="letter-btn" data-letter="#">#</button>
+                    </div>
+                </div>
+                <div class="results-info">
+                    <span id="results-count">0</span> mods encontrados  
+                </div>
+            </div>
+
+            <div id="mods-container" class="mods-grid"></div>
+
+            <div id="no-results" class="hidden">
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron mod</h3>
+                    <p>intenta con otro termino de busqueda</p>
+                    <button id="reset-filters" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> Restablecer filtros
+                    </button>
+                </div>
+            </div>
+
+
+            <div id="mods-container" class="mods-grid"></div>
+            <div id="tutorials-section" class="hidden">
+                <h2 class="section-title">Tutoriales</h2>
+                <div class="mod-card" style="grid-column: 1 / -1;">
+                    <div class="mod-body">
+                        <h3 class="mod-title">Como instalar mods en emergency 4</h3>
+                        <p class="mod-description">Sigue estos pasos para instalar mods en Emergency 4.</p>
+                        <ol class="tutorial-list">
+                            <li>Descarga el mod que deseas instalar desde la pagina oficial del creador.</li>
+                            <li>Extrae los archivos del mod si están comprimidos (por ejemplo, en formato .zip o .rar).</li>
+                            <li>fijarse el archivo descomprimido si el archivo es una carpeta con mas archivo o solo es un archivo eme.4</li>
+                            <li>Copia los archivos del mod en la carpeta de instalación de Emergency 4. La ruta típica es: C:\Program Files (x86)\Emergency 4\Mods.</li>
+                            <li>Si el archivo es un archivo eme.4 abrir aplicacion modintaller que se encuentra en la carpeta de instalación del juego.</li>
+                            <li>Inicia el juego y activa el mod desde el menú de mods dentro del juego.</li>
+                        </ol>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Tutorial de instalación" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="community-section" class="hidden">
+                <h2 class="section-title">Comunidad</h2>
+                <div class="mod-card" style="grid-column: 1 / -1;">
+                    <div class="mod-body">
+                        <h3 class="mod-title">unete a las comunidades</h3>
+                        <p class="mod-description">conectate con otros jugadores de emergency 4</p>
+                        <div class="community-links">
+                            <a href="https://www.emergency-forum.de" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-users"></i> Emergency Forum
+                            </a>
+                            <a href="https://www.moddb.com/games/emergency-4" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-database"></i> ModDB
+                            </a>
+                            <a href="https://discord.gg/example" target="_blank" class="btn btn-primary">
+                                <i class="fab fa-discord"></i> Discord
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template id="mod-template">
+                <div class="mod-card">
+                    <div class="mod-header">
+                        <h3 class="mod-title"></h3>
+                        <p class="mod-creator"> <i class="fas fa-user"></i>Creado por: <span class="creator-name"></span></p>
+                    </div>
+
+                    <div class="mod-body">
+                        <p class="mod-description"></p>
+                        <div class="video-container"></div>
+                        <div class="mod-links">
+                            <a href="#" target="_blank" class="btn btn-primary creator-link">
+                                <i class="fas fa-external-link-alt"></i>Visitar página para Descargar
+                            </a>
+                            <a href="#" class="btn btn-secondary details-link">
+                                <i class="fas fa-info-circle"></i>Mas detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </main>
+
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-fire-extinguisher"></i> Emergency 4 mods
+                </div>
+
+                <div class="footer-links">
+                <a href="#" data-page="home">Inicio</a>
+                <a href="#" data-page="mods">Mods</a>
+                <a href="#" data-page="tutorials">Tutoriales</a>
+                <a href="#" data-page="community">Comunidad</a>
+                <a href="#" data-page="contact">Contacto</a>
+                </div>
+                <p class="copyright">© 2026 Emergency 4 mods. esta pagina es solo para fines informativos y de promocion. todos los derechos de los mods pertenecen a sus respectivos creadores.</p>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+        
+    </body>
+</html>
